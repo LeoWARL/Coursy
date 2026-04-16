@@ -1,0 +1,298 @@
+:root {
+  --primary-color: #ff482c;
+  --secondary-color: #008c3a;
+  --bg-color: #F7F7F7;
+  --text-color: #000000;
+  --header-bg: #1A0D08;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --white: #ffffff;
+  --blue: #1489ff 
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Volte, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background-color: var(--header-bg);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100; /*عشان ميدخلوش في بعض*/
+}
+
+.container {
+  width: 90%;
+  margin: 0 auto;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+nav .logo {
+  color: var(--white);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+}
+
+nav ul li {
+  margin-left: 15px;
+}
+
+nav ul li a{
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 8px 15px;
+  transition: all 0.2s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: var(--primary-color);
+}
+
+main {
+  flex: 1;
+  padding: 3rem 0;
+}
+
+section {
+  background-color: var(--white);
+  padding: 2.5rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  display: grid;
+  place-items: center;
+}
+section ul li a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+}
+section ul li a:hover{
+  color: var(--primary-color);
+}
+h1 {
+  color: var(--header-bg);
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  border-bottom: 2px solid var(--blue);
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.tables {
+  color: var(--white);
+}
+table {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-top: 1rem;
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  
+}
+
+table th,
+table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--white);
+}
+
+table th {
+  background-color: var(--primary-color);
+  color: #000000;
+  font-size: 1.1rem;
+}
+
+table tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+table tbody tr:hover {
+  background-color: #e1fffe;
+  transform: scale(1.01);
+}
+
+form {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 600px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: var(--header-bg);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 8px var(--blue);
+}
+
+button {
+  padding: 12px 25px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  align-self: flex-start;
+}
+
+button:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+footer {
+  background-color: var(--header-bg);
+  color: var(--white);
+  text-align: center;
+  padding: 1.5rem 0;
+  margin-top: auto;
+}
+
+.highlight {
+  color: var(--primary-color);
+  font-style: italic;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav ul {
+    margin-top: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+  }
+
+  nav ul li {
+    margin: 5px;
+  }
+
+  section {
+    padding: 1.5rem;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  table tr {
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  table td {
+    border: none;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 45%;
+    text-align: right;
+  }
+
+  table td:last-child {
+    border-bottom: 0;
+  }
+
+  table td:before {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 40%;
+    white-space: nowrap;
+    font-weight: bold;
+    text-align: left;
+    color: var(--header-bg);
+  }
+
+  table td:nth-of-type(1):before {
+    content: "Course Name:";
+  }
+
+  table td:nth-of-type(2):before {
+    content: "Instructor:";
+  }
+
+  table td:nth-of-type(3):before {
+    content: "Credit Hours:";
+  }
+
+  table td:nth-of-type(4):before {
+    content: "Notes:";
+  }
+}
